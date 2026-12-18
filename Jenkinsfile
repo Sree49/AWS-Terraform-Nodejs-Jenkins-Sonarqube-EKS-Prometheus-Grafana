@@ -6,7 +6,7 @@
      nodejs 'nodejs'
  }
  environment {
-     SCANNER_HOME=tool 'sonarqube-scanner'
+     SCANNER_HOME=tool 'sonarqube'
  }
  
  stages {
@@ -33,7 +33,7 @@
 steps {
     timeout(time: 5, unit: 'MINUTES') {
         script {
-            waitForQualityGate abortPipeline: true, credentialsId: 'sonar'
+            waitForQualityGate abortPipeline: true, credentialsId: 'sonarqube'
                }
               }
           }
