@@ -27,73 +27,45 @@ in system - add sonarqube url.
 
 create webhook in sonarqube. http://private-ip:8080/sonarqube-webhook/
 
- pipeline{
- agent any
+
+prometheus: http://monitioring-server-ip:9090
+
+cd /etc/prometheus
+
+vi prometheus.yml
+
+add node_exporter job
+
+- job_name: "node_exporter"
+  static_configs:
+    - targets: ["pub-ip:9100"]
  
- tools{
-     jdk 'jdk17'
-     nodejs 'nodejs'
- }
- environment {
-     SCANNER_HOME=tool 'sonarqube-scanner'
- }
+ curl -X POST http://localhost:9090/-/reload
+
+ grafana url: http://3.26.202.239:3000/
+
+ Connections- Datasource- create prometheus url connection.
+
+ Import node exporter dashboard from google.
+
+install prometheus plugins in jenkins portal.
+
+in system- check all parameters for prometheus
+
+vi prometheus.yml
+
+- job_name: 'jenkins'
+    metrics_path: '/prometheus'
+    static_configs:
+      - targets: ['IP-Address:8080']
+
+add jenkins dashboard - import 9964
+
+run jenkins job and see metrics
+
+install eksctl, kubectl, aws cli on jenkins server.
+
+install youtube-cluster
+
+
  
- stages {
-     stage('Clean Workspace'){
-         steps{
-             cleanWs()
-         }
-     }
-     stage('Checkout from Git'){
-         steps{
-             git branch: 'main', url: 'https://github.com/Sree49/AWS-Terraform-Nodejs-Jenkins-Sonarqube-EKS-Prometheus-Grafana.git'
-         }
-     }
-     stage("Sonarqube Analysis "){
-         steps{
-             withSonarQubeEnv('sonarqube') {
-                 sh ''' $SCANNER_HOME/bin/sonar-scanner -Dsonar.projectName=Youtube-CI \
-                 -Dsonar.projectKey=Youtube-CI '''
-             }
-         }
-     }
-     stage("Quality Gate"){
-        steps {
-             script {
-                 waitForQualityGate abortPipeline: false, credentialsId: 'sonar' 
-             }
-         } 
-     }
-     stage('Install Dependencies') {
-         steps {
-             sh "npm install"
-         }
-     }
-     stage('TRIVY FS SCAN') {
-         steps {
-             sh "trivy fs . > trivyfs.txt"
-         }
-     }
-      stage("Docker Build & Push"){
-         steps{
-             script{
-                withDockerRegistry(credentialsId: 'docker', toolName: 'docker'){   
-                    sh "docker build -t youtube-clone ."
-                    sh "docker tag youtube-clone sreenija4363/youtube-clone:latest "
-                    sh "docker push sreenija4363/youtube-clone:latest "
-                 }
-             }
-         }
-     }
-     stage("TRIVY"){
-         steps{
-             sh "trivy image sreenija4363/youtube-clone:latest > trivyimage.txt" 
-         }
-     }
- }
-  }
-
-
-curl -LO https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl
-
-sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
