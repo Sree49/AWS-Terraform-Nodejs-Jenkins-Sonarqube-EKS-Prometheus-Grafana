@@ -1,4 +1,4 @@
-<img width="1365" height="592" alt="image" src="https://github.com/user-attachments/assets/ca0def74-632d-4ba2-9a14-608afd81d531" /># AWS-Terraform-Jenkins-Sonarqube-EKS-Prometheus-Grafana
+# AWS-Terraform-Jenkins-Sonarqube-EKS-Prometheus-Grafana
 
 
 Create terraform folder and add files.
@@ -168,6 +168,8 @@ create github webhook- http://3.25.173.64:8080/github-webhook/ in github portal.
 Pods not scheduled in nodes due to maximum capacity in aws free tier
 
 app url: http://aae09a310bd6941219de878fd6e3010a-47751320.ap-southeast-2.elb.amazonaws.com/
+
+
 
 
 
