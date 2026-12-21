@@ -153,4 +153,8 @@ Create new data source in grafana dashboard- select prometheus and provide above
 
 create new dashboard to view pods- 15760 and another 17119
 
+create github webhook- http://3.25.173.64:8080/github-webhook in github portal
+
+
+
 
