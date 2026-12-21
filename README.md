@@ -54,9 +54,9 @@ in system- check all parameters for prometheus
 
 vi prometheus.yml
 
-- job_name: 'jenkins'
-    metrics_path: '/prometheus'
-    static_configs:
+- job_name: 'jenkins' \
+    metrics_path: '/prometheus' \
+    static_configs: \
       - targets: ['IP-Address:8080']
 
 add jenkins dashboard - import 9964
@@ -67,5 +67,90 @@ install eksctl, kubectl, aws cli on jenkins server.
 
 install youtube-cluster
 
+1--Install kubectl on Jenkins
 
- 
+sudo apt update
+
+sudo apt install curl
+
+curl -LO https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl
+
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+kubectl version --client
+
+2--Install AWS Cli
+
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
+sudo apt install unzip
+
+unzip awscliv2.zip
+
+sudo ./aws/install
+
+aws --version
+
+3--Installing eksctl
+
+curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp
+
+cd /tmp
+
+sudo mv /tmp/eksctl /bin
+
+eksctl version
+
+add IAM role to ec2 instance- administrator access.
+
+4--Setup Kubernetes using eksctl
+
+Refer--aws-samples/eks-workshop#734
+
+eksctl create cluster --name youtube-clone --region ap-southeast-2 --node-type t3.micro --nodes 3
+
+5-- Verify Cluster with below command
+
+kubectl get nodes
+
+kubectl get svc
+
+cd ~/.kube && ls -la
+
+copy config file to text file.
+
+install kubernetes plugins in jenkins portal.
+
+create credential- secret file
+
+Integrate Prometheus with EKS and Import Grafana Monitoring Dashboard for Kubernetes
+
+1--Install Helm \
+sudo snap install helm --classic,    helm version
+          
+2--Install Prometheus on EKS \
+helm repo add stable https://charts.helm.sh/stable          ///We need to add the Helm Stable Charts for our local client
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts     ///Add Prometheus Helm repo
+
+kubectl create namespace prometheus            ///Create Prometheus namespace
+
+helm install stable prometheus-community/kube-prometheus-stack -n prometheus      ///Install Prometheus
+
+kubectl get pods -n prometheus          ///To check whether Prometheus is installed
+
+kubectl get svc -n prometheus           ///to check the services file (svc) of the Prometheus
+
+
+##let’s expose Prometheus to the external world using LoadBalancer \
+kubectl edit svc stable-kube-prometheus-sta-prometheus -n prometheus    ///type:LoadBalancer, change port & targetport to 9090, save and close
+
+kubectl get svc -n prometheus    //copy dns name of LB and browse with 9090
+
+http://a35ce0d2699d346cfb2e09d582076dc0-382866065.ap-southeast-2.elb.amazonaws.com:9090/
+
+Create new data source in grafana dashboard- select prometheus and provide above url
+
+create new dashboard to view pods- 15760 and another 17119
+
+
