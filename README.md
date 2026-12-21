@@ -1,4 +1,4 @@
-# AWS-Terraform-Jenkins-Sonarqube-EKS-Prometheus-Grafana
+<img width="1365" height="592" alt="image" src="https://github.com/user-attachments/assets/ca0def74-632d-4ba2-9a14-608afd81d531" /># AWS-Terraform-Jenkins-Sonarqube-EKS-Prometheus-Grafana
 
 
 Create terraform folder and add files.
@@ -62,6 +62,10 @@ vi prometheus.yml
 add jenkins dashboard - import 9964
 
 run jenkins job and see metrics
+
+<img src="./images/jenkins-dashboard.png" alt="jenkins-dashboard" width="400">
+
+<img src="./images/node-exporter.png" alt="node-exporter" width="400">
 
 install eksctl, kubectl, aws cli on jenkins server.
 
@@ -141,6 +145,7 @@ kubectl get pods -n prometheus          ///To check whether Prometheus is instal
 
 kubectl get svc -n prometheus           ///to check the services file (svc) of the Prometheus
 
+<img src="./images/prometheus.png" alt="prometheus" width="400">
 
 ##let’s expose Prometheus to the external world using LoadBalancer \
 kubectl edit svc stable-kube-prometheus-sta-prometheus -n prometheus    ///type:LoadBalancer, change port & targetport to 9090, save and close
@@ -151,6 +156,21 @@ http://a35ce0d2699d346cfb2e09d582076dc0-382866065.ap-southeast-2.elb.amazonaws.c
 
 Create new data source in grafana dashboard- select prometheus and provide above url
 
-create new dashboard to view pods- 15760 and another 17119
+create new dashboard to view pods- 15760 and another 17119.
+
+<img src="./images/prometheus-dashboard.png" alt="prometheus dashboard" width="400">
+
+create github webhook- http://3.25.173.64:8080/github-webhook/ in github portal.
+
+<img src="./images/dashboards.png" alt="dashboards" width="400">
+
+<img src="./images/app-pods.png" alt="app-pods" width="400"> \
+Pods not scheduled in nodes due to maximum capacity in aws free tier
+
+app url: http://aae09a310bd6941219de878fd6e3010a-47751320.ap-southeast-2.elb.amazonaws.com/
+
+
+
+
 
 
