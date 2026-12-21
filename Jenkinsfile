@@ -65,7 +65,19 @@ steps {
              sh "trivy image sreenija4363/youtube-clone:latest > trivyimage.txt" 
          }
      }
-     
+     stage('Deploy to Kubernets'){
+            steps{
+                script{
+                    dir('Kubernetes') {
+                      withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kubeconfig', namespace: '', restrictKubeConfigAccess: false, serverUrl: '') {
+                      sh 'kubectl delete --all pods'
+                      sh 'kubectl apply -f deployment.yml'
+                      sh 'kubectl apply -f service.yml'
+                      }   
+                    }
+                }
+            }
+        }
       
       }
   }
